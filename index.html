@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ELKHALIL STORE</title>
+  <meta name="description" content="ELKHALIL STORE - متجر المنتجات المنزلية والتجميل والبلاستيك">
+  <style>
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:#fcf7f8;
+  color:#3b2435;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1180px,92%);margin:auto}
+
+/* Header */
+.header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.90);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #eee4e8;
+}
+.nav{min-height:76px;display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:950;letter-spacing:-.5px}
+.logo span{
+  width:43px;height:43px;border-radius:14px;display:grid;place-items:center;
+  color:white;font-size:14px;font-weight:950;
+  background:linear-gradient(135deg,#8f3f62,#d7a0b8);
+  box-shadow:0 8px 20px rgba(8,127,91,.22)
+}
+.nav nav{display:flex;gap:25px;margin-right:auto;font-size:14px;font-weight:700;color:#7d6b74}
+.nav nav a:hover{color:#a64d72}
+.wa-top{
+  color:#fff;background:linear-gradient(135deg,#8f3f62,#d7a0b8);
+  padding:12px 18px;border-radius:13px;font-weight:900;
+  box-shadow:0 8px 18px rgba(8,127,91,.18)
+}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:78px 0 70px;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(18,184,134,.18),transparent 27%),
+    radial-gradient(circle at 10% 80%,rgba(239,184,69,.13),transparent 25%),
+    linear-gradient(135deg,#ffffff 0%,#f7e9ee 100%);
+}
+.hero:after{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  border:55px solid rgba(18,184,134,.06);left:-170px;bottom:-190px;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:65px;align-items:center;position:relative;z-index:1}
+.eyebrow{margin:0 0 11px;color:#a64d72;font-size:12px;font-weight:950;letter-spacing:1.4px}
+.hero h1{font-size:clamp(45px,6vw,78px);line-height:1.02;margin:0 0 22px;letter-spacing:-4px}
+.hero h1 strong{
+  background:linear-gradient(90deg,#a64d72,#d7a0b8);
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero-text{font-size:18px;line-height:1.9;color:#7c6871;max-width:650px}
+.actions{display:flex;gap:12px;margin-top:29px;flex-wrap:wrap}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:14px 22px;border-radius:14px;font-weight:900;transition:.2s}
+.primary{background:#3b2435;color:#fff;box-shadow:0 10px 22px rgba(23,34,29,.14)}
+.primary:hover{transform:translateY(-2px);background:#a64d72}
+.ghost{border:1px solid #eadde3;background:#fff;color:#4b3340}
+.ghost:hover{border-color:#d6a3b6;color:#a64d72}
+
+.hero-card{
+  min-height:390px;border-radius:34px;padding:30px;
+  color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  background:
+    radial-gradient(circle at 80% 10%,rgba(255,255,255,.18),transparent 30%),
+    linear-gradient(145deg,#4a2638,#a64d72);
+  box-shadow:0 28px 70px rgba(8,79,59,.22);
+  position:relative;overflow:hidden
+}
+.hero-card:before,.hero-card:after{
+  content:"";position:absolute;border-radius:50%;border:1px solid rgba(255,255,255,.13)
+}
+.hero-card:before{width:260px;height:260px;right:-100px;top:-80px}
+.hero-card:after{width:180px;height:180px;left:-90px;bottom:-100px}
+.hero-badge{
+  align-self:flex-start;background:#e2b7c6;color:#332b1b;
+  padding:8px 13px;border-radius:30px;font-size:12px;font-weight:950;position:relative;z-index:2
+}
+.mock-product{margin:auto;text-align:center;font-size:54px;font-weight:950;line-height:.88;letter-spacing:-3px;position:relative;z-index:2}
+.mock-product span{font-size:26px;color:#f3d9e3;letter-spacing:4px}
+.hero-card p{color:#eadde3;margin:0;line-height:1.7;position:relative;z-index:2}
+
+/* Sections */
+.section{padding:76px 0}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:27px;gap:20px}
+.section h2{font-size:40px;margin:0;letter-spacing:-1.7px}
+.note{font-size:12px;color:#87928c}
+.categories{display:flex;gap:10px;flex-wrap:wrap}
+.cat{
+  border:1px solid #dce5df;background:#fff;color:#46534d;
+  border-radius:14px;padding:13px 18px;font-size:15px;font-weight:900;
+  cursor:pointer;transition:.2s;box-shadow:0 3px 10px rgba(23,34,29,.03)
+}
+.cat.active,.cat:hover{
+  background:linear-gradient(135deg,#8f3f62,#d7a0b8);color:#fff;border-color:#a64d72;
+  transform:translateY(-1px);box-shadow:0 9px 20px rgba(8,127,91,.16)
+}
+
+/* Products */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:#fff;border:1px solid #eadfe4;border-radius:22px;overflow:hidden;
+  transition:.25s;box-shadow:0 7px 22px rgba(23,34,29,.04)
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px rgba(23,34,29,.10);border-color:#e0b4c4}
+.photo{
+  height:200px;
+  background:linear-gradient(145deg,#f8eef2,#fffafb);
+  display:grid;place-items:center;font-size:54px;
+  position:relative
+}
+.photo:after{
+  content:"";position:absolute;width:92px;height:92px;border-radius:50%;
+  background:rgba(18,184,134,.08)
+}
+.photo{isolation:isolate}
+.photo::first-letter{position:relative;z-index:2}
+.card-body{padding:18px}
+.tag{font-size:11px;color:#a64d72;font-weight:950}
+.card h3{margin:7px 0 9px;font-size:18px}
+.price{font-size:21px;font-weight:950;color:#3b2435}
+.order{
+  display:block;text-align:center;margin-top:14px;padding:11px;border-radius:11px;
+  background:#f7e8ed;color:#a64d72;font-weight:950
+}
+.order:hover{background:#a64d72;color:#fff}
+
+/* Contact */
+.contact{padding:0 0 78px}
+.contact-box{
+  background:linear-gradient(135deg,#3d2332,#a64d72);
+  color:#fff;border-radius:30px;padding:42px;
+  display:flex;align-items:center;justify-content:space-between;gap:25px;
+  box-shadow:0 22px 55px rgba(8,79,59,.18)
+}
+.contact-box h2{font-size:34px;margin:0 0 10px}
+.contact-box p{color:#eadde3;margin:0}
+.big{background:#e2b7c6;color:#332b1b}
+.big:hover{background:#fff;color:#a64d72}
+
+/* Footer */
+footer{background:#321d29;color:#fff;padding:30px 0}
+footer .container{display:flex;gap:22px;align-items:center;justify-content:space-between;font-size:13px}
+footer span{color:#aa929d}
+footer a{color:#f3d9e3;font-weight:800}
+
+@media(max-width:900px){
+  .nav nav{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:35px}
+  .hero{padding-top:55px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+  .nav{min-height:68px}
+  .logo{font-size:16px}
+  .logo span{width:38px;height:38px;border-radius:12px}
+  .wa-top{padding:10px 12px;font-size:13px}
+  .hero h1{font-size:49px;letter-spacing:-2.5px}
+  .hero-text{font-size:16px}
+  .hero-card{min-height:300px;border-radius:26px}
+  .section{padding:58px 0}
+  .section h2{font-size:31px}
+  .section-head{align-items:start;flex-direction:column}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .photo{height:145px;font-size:42px}
+  .card-body{padding:12px}
+  .card h3{font-size:14px}
+  .price{font-size:17px}
+  .order{font-size:12px;padding:10px}
+  .contact-box{flex-direction:column;align-items:flex-start;padding:28px}
+  .contact-box h2{font-size:27px}
+  footer .container{flex-direction:column;align-items:flex-start}
+}
+
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="#"><span>EK</span> ELKHALIL STORE</a>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#products">المنتجات</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+    <a class="wa-top" href="https://wa.me/212616832683" target="_blank">واتساب</a>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">ELKHALIL STORE • المغرب</p>
+      <h1>كل ما تحتاجه<br><strong>في متجر واحد</strong></h1>
+      <p class="hero-text">منتجات النظافة، البلاستيك، المنزل، الماكياج والعناية الشخصية — اختار المنتج وتواصل معنا مباشرة عبر واتساب.</p>
+      <div class="actions">
+        <a class="btn primary" href="#products">شوف المنتجات</a>
+        <a class="btn ghost" href="https://wa.me/212616832683" target="_blank">اطلب عبر واتساب</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-badge">جديد</div>
+      <div class="mock-product">ELKHALIL<br><span>STORE</span></div>
+      <p>صور وأثمنة المنتجات تقدر تزيدهم من بعد بسهولة.</p>
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="section">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">اختار القسم</p><h2>الأقسام</h2></div></div>
+    <div class="categories">
+      <button data-filter="all" class="cat active">كلشي</button>
+      <button data-filter="cleaning" class="cat">🧼 النظافة</button>
+      <button data-filter="plastic" class="cat">🧺 البلاستيك</button>
+      <button data-filter="beauty" class="cat">💄 الماكياج</button>
+      <button data-filter="home" class="cat">🏠 المنزل</button>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="section products-section">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow">تشكيلة ELKHALIL STORE</p><h2>المنتجات</h2></div><span class="note">الصور والأثمنة نزيدوهم من بعد بسهولة</span></div>
+    <div id="productGrid" class="grid"></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="container contact-box">
+    <div><p class="eyebrow">تواصل معنا</p><h2>بغيتي شي حاجة؟ سولنا مباشرة</h2><p>اضغط على واتساب وكتب لينا اسم المنتج اللي بغيتي.</p></div>
+    <a class="btn primary big" href="https://wa.me/212616832683" target="_blank">💬 تواصل عبر واتساب</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="container"><strong>ELKHALIL STORE</strong><span>متجر إلكتروني • المغرب</span><a id="instagramLink" href="#" target="_blank">Instagram</a></div></footer>
+
+<script>
+const instagramUsername = ""; // كتب هنا اسم Instagram ديالك بلا @
+const products = [
+  {name:"منتج النظافة 01",cat:"cleaning",emoji:"🧼",price:"الثمن عند الطلب"},
+  {name:"منتج البلاستيك 01",cat:"plastic",emoji:"🧺",price:"الثمن عند الطلب"},
+  {name:"منتج الماكياج 01",cat:"beauty",emoji:"💄",price:"الثمن عند الطلب"},
+  {name:"منتج المنزل 01",cat:"home",emoji:"🏠",price:"الثمن عند الطلب"},
+  {name:"منتج النظافة 02",cat:"cleaning",emoji:"🫧",price:"الثمن عند الطلب"},
+  {name:"منتج البلاستيك 02",cat:"plastic",emoji:"🪣",price:"الثمن عند الطلب"},
+  {name:"منتج الماكياج 02",cat:"beauty",emoji:"💋",price:"الثمن عند الطلب"},
+  {name:"منتج المنزل 02",cat:"home",emoji:"✨",price:"الثمن عند الطلب"}
+];
+const labels={cleaning:"النظافة",plastic:"البلاستيك",beauty:"الماكياج",home:"المنزل"};
+const grid=document.getElementById("productGrid");
+function render(filter="all"){
+  grid.innerHTML=products.filter(p=>filter==="all"||p.cat===filter).map(p=>`
+  <article class="card">
+    <div class="photo">${p.emoji}</div>
+    <div class="card-body">
+      <span class="tag">${labels[p.cat]}</span>
+      <h3>${p.name}</h3>
+      <div class="price">${p.price}</div>
+      <a class="order" target="_blank" href="https://wa.me/212616832683?text=${encodeURIComponent("السلام عليكم، بغيت نسول على "+p.name)}">طلب عبر واتساب</a>
+    </div>
+  </article>`).join("");
+}
+document.querySelectorAll(".cat").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active"); render(b.dataset.filter);
+}));
+const ig=document.getElementById("instagramLink");
+if(instagramUsername.trim()){ig.href="https://instagram.com/"+instagramUsername.replace("@","");}else{ig.style.display="none";}
+render();
+</script>
+</body>
+</html>
